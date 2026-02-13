@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL.VOID//CONSCIOUSNESS_ARCHIVE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'MS Gothic', monospace;
+            color: #c0c0c0;
+            overflow-x: hidden;
+            image-rendering: pixelated;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanlineMove 8s linear infinite;
+        }
+
+        @keyframes scanlineMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 3px solid #606060;
+            padding: 0;
+            margin-bottom: 15px;
+            box-shadow: 
+                inset 0 0 20px rgba(192, 192, 192, 0.1),
+                0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .header-top {
+            background: #3a3a3a;
+            padding: 8px 15px;
+            border-bottom: 3px solid #606060;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #d0d0d0;
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .control-btn {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #808080;
+            background: linear-gradient(180deg, #505050 0%, #303030 100%);
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(180deg, #606060 0%, #404040 100%);
+            box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .header-main {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .glitch-title {
+            font-size: 42px;
+            letter-spacing: 8px;
+            color: #e0e0e0;
+            text-shadow: 
+                2px 2px 0 #606060,
+                -2px -2px 0 #404040,
+                0 0 20px rgba(192, 192, 192, 0.5);
+            animation: glitchPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glitchPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; letter-spacing: 9px; }
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #909090;
+        }
+
+        nav {
+            background: #2a2a2a;
+            border: 3px solid #505050;
+            border-bottom: 5px solid #606060;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            flex: 1;
+            border-right: 2px solid #404040;
+        }
+
+        .nav-links li:last-child {
+            border-right: none;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #b0b0b0;
+            background: linear-gradient(180deg, #353535 0%, #252525 100%);
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(180deg, #454545 0%, #353535 100%);
+            color: #e0e0e0;
+            border-bottom-color: #808080;
+            box-shadow: inset 0 0 10px rgba(192, 192, 192, 0.1);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 3px solid #505050;
+            box-shadow: 
+                inset 0 0 15px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .panel-header {
+            background: #353535;
+            padding: 10px 12px;
+            border-bottom: 3px solid #505050;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #c0c0c0;
+            text-shadow: 0 0 5px rgba(192, 192, 192, 0.3);
+        }
+
+        .panel-content {
+            padding: 15px;
+        }
+
+        .profile-img-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border: 3px solid #606060;
+            background: #1a1a1a;
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.8),
+                0 0 15px rgba(96, 96, 96, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                #2a2a2a 0px,
+                #2a2a2a 10px,
+                #3a3a3a 10px,
+                #3a3a3a 20px
+            );
+        }
+
+        .profile-img-container canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-name {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: #d0d0d0;
+            margin-bottom: 12px;
+            text-shadow: 0 0 8px rgba(192, 192, 192, 0.4);
+        }
+
+        .profile-status {
+            text-align: center;
+            font-size: 10px;
+            color: #808080;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            background: #1a1a1a;
+            border: 2px solid #404040;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            color: #a0a0a0;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: #606060;
+            letter-spacing: 1px;
+        }
+
+        .list-section h4 {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #909090;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #303030;
+        }
+
+        .list-section ul {
+            list-style: none;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .list-section li::before {
+            content: '>> ';
+            color: #606060;
+        }
+
+        .list-section.dislikes li::before {
+            content: 'XX ';
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tab-container {
+            background: #1a1a1a;
+            border: 3px solid #505050;
+        }
+
+        .tabs {
+            display: flex;
+            background: #252525;
+            border-bottom: 3px solid #505050;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: linear-gradient(180deg, #303030 0%, #252525 100%);
+            border-right: 2px solid #404040;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #808080;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: linear-gradient(180deg, #353535 0%, #2a2a2a 100%);
+            color: #b0b0b0;
+        }
+
+        .tab.active {
+            background: linear-gradient(180deg, #404040 0%, #353535 100%);
+            color: #d0d0d0;
+            border-bottom-color: #707070;
+            box-shadow: inset 0 0 10px rgba(192, 192, 192, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .content-box {
+            background: #252525;
+            border: 2px solid #404040;
+            padding: 15px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-box h3 {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #b0b0b0;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #353535;
+        }
+
+        .content-box p {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #909090;
+        }
+
+        .widget-container {
+            background: #1a1a1a;
+            border: 3px solid #404040;
+            padding: 10px;
+            margin-top: 10px;
+            height: 250px;
+        }
+
+        .blog-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .blog-entry {
+            background: #1a1a1a;
+            border-left: 4px solid #505050;
+            padding: 12px;
+            transition: all 0.2s;
+        }
+
+        .blog-entry:hover {
+            background: #252525;
+            border-left-color: #707070;
+            box-shadow: 0 0 10px rgba(80, 80, 80, 0.3);
+        }
+
+        .blog-date {
+            font-size: 9px;
+            color: #606060;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .blog-title {
+            font-size: 12px;
+            color: #b0b0b0;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .blog-excerpt {
+            font-size: 10px;
+            color: #808080;
+            line-height: 1.6;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .link-item {
+            background: #1a1a1a;
+            border: 2px solid #404040;
+            padding: 12px;
+            text-decoration: none;
+            color: #909090;
+            display: block;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(96, 96, 96, 0.1), transparent);
+            transition: left 0.3s;
+        }
+
+        .link-item:hover::before {
+            left: 100%;
+        }
+
+        .link-item:hover {
+            border-color: #606060;
+            background: #252525;
+            color: #b0b0b0;
+            box-shadow: 0 0 15px rgba(96, 96, 96, 0.2);
+        }
+
+        .link-title {
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .link-desc {
+            font-size: 9px;
+            color: #606060;
+        }
+
+        footer {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 3px solid #404040;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer-text {
+            font-size: 10px;
+            color: #606060;
+            letter-spacing: 2px;
+        }
+
+        .chrome-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #505050 0%, #707070 50%, #505050 100%);
+            margin: 10px 0;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #geometryCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #505050;
+            border: 1px solid #707070;
+            margin-right: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 5px rgba(80, 80, 80, 0.5); }
+            50% { opacity: 0.6; box-shadow: 0 0 10px rgba(80, 80, 80, 0.8); }
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .text-content {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #909090;
+        }
+
+        .text-content p {
+            margin-bottom: 12px;
+        }
+
+        scrollbar-width: thin;
+        scrollbar-color: #505050 #1a1a1a;
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border: 1px solid #303030;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #505050 0%, #404040 100%);
+            border: 1px solid #606060;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #606060 0%, #505050 100%);
+        }
+
+        /* Responsive enhancements */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 260px 1fr;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .main-content {
+                order: 1;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+                margin: 10px auto;
+            }
+
+            .glitch-title {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+
+            .subtitle {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .nav-links li {
+                flex: 1 1 33%;
+                min-width: 100px;
+                border-right: none;
+                border-bottom: 2px solid #404040;
+            }
+
+            .nav-links a {
+                padding: 10px 8px;
+                font-size: 9px;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 auto;
+                padding: 10px 12px;
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .text-content {
+                column-count: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .glitch-title {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+
+            .header-main {
+                padding: 15px;
+            }
+
+            .nav-links li {
+                flex: 1 1 50%;
+            }
+
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box h3 {
+                font-size: 11px;
+            }
+
+            .panel-header {
+                font-size: 10px;
+            }
+        }
+
+        /* Enhanced visual effects */
+        .panel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(96, 96, 96, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .panel:hover::before {
+            opacity: 1;
+        }
+
+        .content-box {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .content-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #606060, transparent);
+            transition: width 0.3s ease;
+        }
+
+        .content-box:hover::after {
+            width: 100%;
+        }
+
+        .tab {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(96, 96, 96, 0.1), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .tab:hover::before {
+            left: 100%;
+        }
+
+        /* Glitch effect enhancement */
+        @keyframes glitchShift {
+            0%, 100% { 
+                transform: translate(0); 
+                text-shadow: 2px 2px 0 #606060, -2px -2px 0 #404040, 0 0 20px rgba(192, 192, 192, 0.5);
+            }
+            25% { 
+                transform: translate(-2px, 0); 
+                text-shadow: -2px 2px 0 #606060, 2px -2px 0 #404040, 0 0 20px rgba(192, 192, 192, 0.5);
+            }
+            75% { 
+                transform: translate(2px, 0); 
+                text-shadow: 2px -2px 0 #606060, -2px 2px 0 #404040, 0 0 20px rgba(192, 192, 192, 0.5);
+            }
+        }
+
+        .glitch-title:hover {
+            animation: glitchShift 0.3s ease-in-out;
+        }
+
+        /* Improved canvas containers */
+        .widget-container canvas {
+            image-rendering: crisp-edges;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        /* Loading state */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .loading {
+            background: linear-gradient(90deg, #1a1a1a 0px, #2a2a2a 50%, #1a1a1a 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        /* Enhanced blog entries */
+        .blog-entry {
+            position: relative;
+        }
+
+        .blog-entry::before {
+            content: '>';
+            position: absolute;
+            left: -15px;
+            top: 12px;
+            color: #505050;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .blog-entry:hover::before {
+            opacity: 1;
+            left: 5px;
+        }
+
+        /* Focus states for accessibility */
+        a:focus, button:focus, .tab:focus, .control-btn:focus {
+            outline: 2px solid #707070;
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            .scanline, .control-btn, nav, .widget-container {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .panel, .content-box {
+                border-color: black;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .panel, .content-box, .blog-entry {
+                border-width: 4px;
+            }
+            
+            .panel-header {
+                border-bottom-width: 4px;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .scanline {
+                display: none;
+            }
+        }
+
+        /* Dark mode enhancement (for systems that support it) */
+        @media (prefers-color-scheme: light) {
+            /* Maintain dark theme even in light mode preference */
+            /* This is intentional - the void does not bend to preference */
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <span class="header-title">SYSTEM.INTERFACE.v2.47</span>
+                <div class="header-controls">
+                    <div class="control-btn"></div>
+                    <div class="control-btn"></div>
+                    <div class="control-btn"></div>
+                </div>
+            </div>
+            <div class="header-main">
+                <h1 class="glitch-title">VOID_TERMINAL</h1>
+                <p class="subtitle">WHERE CONSCIOUSNESS FRAGMENTS COALESCE</p>
+            </div>
+        </header>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">HOME.MATRIX</a></li>
+                <li><a href="#archive">MEMORY.ARCHIVE</a></li>
+                <li><a href="#transmission">DATA.STREAM</a></li>
+                <li><a href="#network">LINK.NEXUS</a></li>
+                <li><a href="#void">THE.VOID</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="panel">
+                    <div class="panel-header">IDENTITY.CONSTRUCT</div>
+                    <div class="panel-content">
+                        <div class="profile-img-container">
+                            <canvas id="profileCanvas"></canvas>
+                        </div>
+                        <div class="profile-name">SAMPLE PREVIEW</div>
+                        <div class="profile-status">
+                            <span class="status-indicator"></span>
+                            CURRENTLY TRANSMITTING FROM THE LIMINAL// CONCEPTUALIZED/CREATED BY SPLICER SCORN, AKA NUMBPILLED
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-value">2,847</div>
+                                <div class="stat-label">FRAGMENTS</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">∞</div>
+                                <div class="stat-label">ECHOES</div>
+                            </div>
+                        </div>
+                        <div class="chrome-bar"></div>
+                        <div class="list-section">
+                            <h4>RESONANCES</h4>
+                            <ul>
+                                <li>liminal architecture</li>
+                                <li>forgotten protocols</li>
+                                <li>digital archaeology</li>
+                                <li>terminal aesthetics</li>
+                                <li>void navigation</li>
+                            </ul>
+                        </div>
+                        <div class="chrome-bar"></div>
+                        <div class="list-section dislikes">
+                            <h4>CORRUPTED.DATA</h4>
+                            <ul>
+                                <li>surface narratives</li>
+                                <li>algorithmic conformity</li>
+                                <li>temporal anchoring</li>
+                                <li>consensus reality</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">GEOMETRIC.CONSCIOUSNESS</div>
+                    <div class="panel-content" style="padding: 0;">
+                        <div class="widget-container">
+                            <canvas id="sidebarGeometry"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">TRANSMISSION.LOG</div>
+                    <div class="panel-content">
+                        <div style="font-size: 10px; color: #707070; line-height: 1.6;">
+                            <p style="margin-bottom: 8px;">> Last signal: 02.13.2026</p>
+                            <p style="margin-bottom: 8px;">> Uptime: 847 cycles</p>
+                            <p style="margin-bottom: 8px;">> Protocol: VOID.v3</p>
+                            <p style="margin-bottom: 8px;">> Status: STABLE</p>
+                            <div class="chrome-bar"></div>
+                            <p style="margin-top: 8px; font-style: italic;">"In the space between seconds, we find eternity."</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab(event, 'overview')">OVERVIEW.EXE</div>
+                        <div class="tab" onclick="switchTab(event, 'about')">DEEP.ARCHIVE</div>
+                        <div class="tab" onclick="switchTab(event, 'blog')">SIGNAL.FEED</div>
+                        <div class="tab" onclick="switchTab(event, 'links')">NETWORK.MAP</div>
+                        <div class="tab" onclick="switchTab(event, 'void')">VOID.SPACE</div>
+                    </div>
+
+                    <div id="overview" class="tab-content active">
+                        <div class="content-grid">
+                            <div class="content-box">
+                                <h3>INITIAL.TRANSMISSION</h3>
+                                <p>Welcome to the terminal where thought fragments crystallize into semi-permanent structures. This space exists between the digital and the ethereal, a monument to obsolete futures and persistent pasts.</p>
+                                <p style="margin-top: 10px;">Here we archive the unarchivable, transmit the untransmittable, and navigate the coordinates of consciousness itself.</p>
+                            </div>
+
+                            <div class="content-box">
+                                <h3>CURRENT.STATUS</h3>
+                                <p>System operational. All channels receiving. The void responds with calculated silence, pregnant with meaning yet resistant to interpretation.</p>
+                                <p style="margin-top: 10px;">Recent explorations into liminal architecture have yielded promising fragments. Documentation ongoing.</p>
+                            </div>
+
+                            <div class="content-box full-width">
+                                <h3>DIMENSIONAL.VISUALIZATION</h3>
+                                <div class="widget-container" style="height: 350px;">
+                                    <canvas id="mainGeometry"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="content-box">
+                                <h3>RECENT.THOUGHTS</h3>
+                                <p>The space between pixels holds more meaning than the pixels themselves. We construct meaning from absence as much as presence.</p>
+                                <p style="margin-top: 10px;">Every interface is a ritual. Every click, a prayer to obsolete gods of connectivity.</p>
+                            </div>
+
+                            <div class="content-box">
+                                <h3>SYSTEM.SPECS</h3>
+                                <p>OS: VOID.LINUX.v∞<br>
+                                RAM: INFINITE.RECURSION<br>
+                                CPU: CONSCIOUSNESS.CORE<br>
+                                GPU: GEOMETRIC.RENDERER<br>
+                                STORAGE: ETERNAL.ARCHIVE</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="about" class="tab-content">
+                        <div class="content-box full-width">
+                            <h3>DEEP.ARCHIVE::EXTENDED.CONSCIOUSNESS.PROFILE</h3>
+                            <div class="text-content" style="column-count: 2; column-gap: 30px; margin-top: 15px;">
+                                <p>I exist in the liminal spaces between what was promised and what remains. A digital wanderer collecting fragments of forgotten protocols, obsolete interfaces, and the peculiar poetry that emerges when technology outlives its intended purpose.</p>
+                                
+                                <p>This terminal serves as both archive and transmission point. A node in a network that may or may not exist, broadcasting signals that may or may not be received. The uncertainty is the point.</p>
+                                
+                                <p>My fascinations cluster around the aesthetic residue of technological transitions. The Y2K era's fever dream optimism. The brutal honesty of command line interfaces. The way Morrowind's alien landscape refused to hold your hand, demanding instead that you truly inhabit its strangeness.</p>
+                                
+                                <p>I believe in the power of the outmoded, the beauty of the inefficient, the strange dignity of systems that refuse modern smoothness. Give me hard corners over rounded ones. Give me visible scaffolding over hidden complexity. Give me the terminal over the GUI.</p>
+                                
+                                <p>The web was once weird. It can be weird again. Not the algorithmic weird of engagement optimization, but the genuine weird of individual expression unconstrained by platform demands.</p>
+                                
+                                <p>This space is a small rebellion against homogeneity. Against the assumption that newer equals better. Against the erosion of digital personality in favor of corporate coherence.</p>
+                                
+                                <p>Here, we remember what the internet felt like when it was still strange. When GeoCities pages blinked and scrolled and played MIDI files without irony. When forums were genuine communities, not engagement metrics.</p>
+                                
+                                <p>I archive not just for preservation, but for mutation. Every old thing contains seeds of new things. Every obsolete protocol suggests alternate futures. The past is not dead. It's not even past. It's parallel.</p>
+                            </div>
+                        </div>
+                        <div class="chrome-bar"></div>
+                        <div class="content-grid" style="margin-top: 15px;">
+                            <div class="content-box">
+                                <h3>METHODOLOGY</h3>
+                                <p>Approach: archaeological<br>
+                                Method: fragmentary<br>
+                                Style: brutalist<br>
+                                Philosophy: liminal<br>
+                                Output: uncertain</p>
+                            </div>
+                            <div class="content-box">
+                                <h3>INFLUENCES.LOG</h3>
+                                <p>Terminal interfaces / BBS culture / ARG aesthetics / Brutalist web design / Y2K optimism / Neocities ethos / Morrowind's alienation / Digital archaeology / Liminal photography / Vaporwave's nostalgia / The space between</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="blog" class="tab-content">
+                        <div class="blog-feed">
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.02.10 :: 03:47 UTC</div>
+                                <div class="blog-title">ON THE AESTHETICS OF OBSOLESCENCE</div>
+                                <div class="blog-excerpt">There's a particular beauty in watching systems degrade. Not the catastrophic failure, but the slow drift into irrelevance. The way a protocol lingers, maintained by stubborn adherents who refuse the new simply because it's new. These are the spaces I inhabit...</div>
+                            </div>
+
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.02.03 :: 18:22 UTC</div>
+                                <div class="blog-title">FRAGMENT.0847: TERMINAL NOSTALGIA</div>
+                                <div class="blog-excerpt">Logged into an old BBS today. Still running. Still maintained. The ANSI art hit different. Not nostalgia exactly. More like recognition. This is what digital spaces felt like when they still had personality. When admins were wizards and users were explorers...</div>
+                            </div>
+
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.01.28 :: 09:15 UTC</div>
+                                <div class="blog-title">GEOMETRIC MEDITATIONS</div>
+                                <div class="blog-excerpt">Spent hours watching the rotating cube. Simple geometry as meditation. The refresh rate visible. The aliasing apparent. None of this smoothness, this interpolated perfection. Just honest pixels doing honest work. There's wisdom in the unoptimized...</div>
+                            </div>
+
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.01.19 :: 14:33 UTC</div>
+                                <div class="blog-title">VOID.TRANSMISSION.#0823</div>
+                                <div class="blog-excerpt">The void doesn't respond but it listens. I'm certain of this in the way one is certain of dreams upon waking. The signal goes out. Something receives. What it does with the information remains unknowable. And that's fine. Not everything requires closure...</div>
+                            </div>
+
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.01.11 :: 21:08 UTC</div>
+                                <div class="blog-title">ON HARD CORNERS AND SOFT MINDS</div>
+                                <div class="blog-excerpt">Modern UI design rounds every corner, smooths every edge. Afraid of harshness. But brutalism teaches us: hard corners focus the mind. Visible structure builds understanding. When you hide complexity, you don't eliminate it. You just obscure it. Give me transparency over elegance...</div>
+                            </div>
+
+                            <div class="blog-entry">
+                                <div class="blog-date">2026.01.02 :: 02:47 UTC</div>
+                                <div class="blog-title">NEW CYCLE INITIALIZED</div>
+                                <div class="blog-excerpt">The counter resets but nothing actually changes. Time is a construct we impose on eternal recurrence. Still, there's something satisfying about the increment. About the ritual of the new. So we mark it. We acknowledge. We transmit. The void receives. The cycle continues...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="links" class="tab-content">
+                        <div class="panel-header" style="margin-bottom: 15px; background: transparent; border: none; border-bottom: 3px solid #353535; padding: 10px 0;">NETWORK.CONNECTIONS</div>
+                        <div class="links-grid">
+                            <a href="#" class="link-item">
+                                <div class="link-title">NEOCITIES.ARCHIVE</div>
+                                <div class="link-desc">The last bastion of the weird web</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">BRUTALIST.WEBDESIGN</div>
+                                <div class="link-desc">Truth in structure</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">LIMINAL.SPACES.DB</div>
+                                <div class="link-desc">Architecture of the in-between</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">TERMINAL.AESTHETICS</div>
+                                <div class="link-desc">Command line poetry</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">Y2K.ARCHIVE.PROJECT</div>
+                                <div class="link-desc">Optimistic futures that never arrived</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">BBS.DOCUMENTARY</div>
+                                <div class="link-desc">Before the web ate everything</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">DIGITAL.ARCHAEOLOGY</div>
+                                <div class="link-desc">Excavating dead links</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">WEBRING.VOID</div>
+                                <div class="link-desc">Circular navigation protocols</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">MORROWIND.LORE.ARCHIVE</div>
+                                <div class="link-desc">Study of alien topography</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">ANSI.ART.COLLECTION</div>
+                                <div class="link-desc">Text as visual medium</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">OBSOLETE.PROTOCOLS</div>
+                                <div class="link-desc">Gopher, Gemini, and the roads less traveled</div>
+                            </a>
+                            <a href="#" class="link-item">
+                                <div class="link-title">VOID.TRANSMISSION.NET</div>
+                                <div class="link-desc">Broadcasting into darkness</div>
+                            </a>
+                        </div>
+                        <div class="chrome-bar" style="margin-top: 20px;"></div>
+                        <div class="content-box" style="margin-top: 15px;">
+                            <h3>WEBRING.NAVIGATION</h3>
+                            <div style="text-align: center; margin-top: 15px; font-size: 11px;">
+                                <a href="#" style="color: #808080; text-decoration: none; margin: 0 15px;">[PREVIOUS.NODE]</a>
+                                <span style="color: #505050;">||</span>
+                                <a href="#" style="color: #808080; text-decoration: none; margin: 0 15px;">[RANDOM.JUMP]</a>
+                                <span style="color: #505050;">||</span>
+                                <a href="#" style="color: #808080; text-decoration: none; margin: 0 15px;">[NEXT.NODE]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="void" class="tab-content">
+                        <div class="content-box full-width">
+                            <h3>ENTER.THE.VOID</h3>
+                            <div class="widget-container" style="height: 500px;">
+                                <canvas id="voidGeometry"></canvas>
+                            </div>
+                            <div class="text-content" style="margin-top: 15px; text-align: center; font-style: italic;">
+                                <p>In the darkness between data points, consciousness coalesces.</p>
+                                <p>The void is not empty. It simply operates on frequencies we've forgotten how to perceive.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <div class="chrome-bar"></div>
+            <div class="footer-text">
+                VOID_TERMINAL.v2.47 :: ESTABLISHED.2024 :: MAINTAINED.BY.FRAGMENTS
+            </div>
+            <div class="footer-text" style="margin-top: 10px; font-size: 9px;">
+                "REALITY IS MERELY A CONSENSUS HALLUCINATION. THIS IS MY DISSENT."
+            </div>
+            <div class="chrome-bar" style="margin-top: 10px;"></div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Tab switching with state persistence
+        function switchTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            // Store state
+            try {
+                localStorage.setItem('activeTab', tabName);
+            } catch(e) {}
+        }
+
+        // Restore last active tab
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const lastTab = localStorage.getItem('activeTab');
+                if (lastTab) {
+                    const tabElement = document.querySelector(`[onclick*="${lastTab}"]`);
+                    if (tabElement) {
+                        tabElement.click();
+                    }
+                }
+            } catch(e) {}
+        });
+
+        // Profile canvas animation with performance optimization
+        const profileCanvas = document.getElementById('profileCanvas');
+        const profileCtx = profileCanvas.getContext('2d');
+        
+        function resizeProfileCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = profileCanvas.getBoundingClientRect();
+            profileCanvas.width = rect.width * dpr;
+            profileCanvas.height = rect.height * dpr;
+            profileCtx.scale(dpr, dpr);
+        }
+        
+        resizeProfileCanvas();
+        window.addEventListener('resize', resizeProfileCanvas);
+
+        let profileAnimationId;
+        function drawProfilePattern() {
+            const time = Date.now() * 0.001;
+            const width = profileCanvas.getBoundingClientRect().width;
+            const height = profileCanvas.getBoundingClientRect().height;
+            
+            profileCtx.fillStyle = '#1a1a1a';
+            profileCtx.fillRect(0, 0, width, height);
+            
+            const gridSize = 5;
+            for (let i = 0; i < gridSize; i++) {
+                for (let j = 0; j < gridSize; j++) {
+                    const x = (i + 0.5) * (width / gridSize);
+                    const y = (j + 0.5) * (height / gridSize);
+                    const size = 15 + Math.sin(time + i + j) * 5;
+                    
+                    profileCtx.strokeStyle = '#505050';
+                    profileCtx.lineWidth = 2;
+                    profileCtx.strokeRect(x - size/2, y - size/2, size, size);
+                    
+                    // Inner accent
+                    const innerSize = size * 0.5;
+                    profileCtx.strokeStyle = '#606060';
+                    profileCtx.lineWidth = 1;
+                    profileCtx.strokeRect(x - innerSize/2, y - innerSize/2, innerSize, innerSize);
+                }
+            }
+            profileAnimationId = requestAnimationFrame(drawProfilePattern);
+        }
+        drawProfilePattern();
+
+        // Three.js responsive handler
+        let renderers = [];
+        
+        function handleResize() {
+            renderers.forEach(({renderer, camera, canvas}) => {
+                const width = canvas.offsetWidth;
+                const height = canvas.offsetHeight;
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            });
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        // Three.js setup for sidebar with enhanced visuals
+        function createGeometryWidget(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, canvas.offsetWidth / canvas.offsetHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ 
+                canvas: canvas, 
+                alpha: true, 
+                antialias: false,
+                powerPreference: "low-power"
+            });
+            renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+            renderer.setClearColor(0x1a1a1a, 1);
+
+            // Main cube
+            const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+            const edges = new THREE.EdgesGeometry(geometry);
+            const material = new THREE.LineBasicMaterial({ color: 0x606060, linewidth: 2 });
+            const cube = new THREE.LineSegments(edges, material);
+            scene.add(cube);
+
+            // Inner cube
+            const innerGeometry = new THREE.BoxGeometry(0.8, 0.8, 0.8);
+            const innerEdges = new THREE.EdgesGeometry(innerGeometry);
+            const innerMaterial = new THREE.LineBasicMaterial({ color: 0x505050, linewidth: 1 });
+            const innerCube = new THREE.LineSegments(innerEdges, innerMaterial);
+            scene.add(innerCube);
+
+            camera.position.z = 3;
+
+            renderers.push({renderer, camera, canvas});
+
+            function animate() {
+                requestAnimationFrame(animate);
+                cube.rotation.x += 0.005;
+                cube.rotation.y += 0.008;
+                innerCube.rotation.x -= 0.007;
+                innerCube.rotation.y -= 0.005;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        createGeometryWidget('sidebarGeometry');
+
+        // Main geometry widget with enhanced complexity
+        const mainCanvas = document.getElementById('mainGeometry');
+        if (mainCanvas) {
+            const mainScene = new THREE.Scene();
+            const mainCamera = new THREE.PerspectiveCamera(75, mainCanvas.offsetWidth / mainCanvas.offsetHeight, 0.1, 1000);
+            const mainRenderer = new THREE.WebGLRenderer({ 
+                canvas: mainCanvas, 
+                alpha: true, 
+                antialias: false,
+                powerPreference: "low-power"
+            });
+            mainRenderer.setSize(mainCanvas.offsetWidth, mainCanvas.offsetHeight);
+            mainRenderer.setClearColor(0x0a0a0a, 1);
+
+            // Torus
+            const torusGeometry = new THREE.TorusGeometry(1.2, 0.4, 16, 100);
+            const torusEdges = new THREE.EdgesGeometry(torusGeometry);
+            const torusMaterial = new THREE.LineBasicMaterial({ color: 0x707070 });
+            const torus = new THREE.LineSegments(torusEdges, torusMaterial);
+            mainScene.add(torus);
+
+            // Sphere
+            const sphereGeometry = new THREE.SphereGeometry(0.6, 16, 16);
+            const sphereEdges = new THREE.EdgesGeometry(sphereGeometry);
+            const sphereMaterial = new THREE.LineBasicMaterial({ color: 0x505050 });
+            const sphere = new THREE.LineSegments(sphereEdges, sphereMaterial);
+            mainScene.add(sphere);
+
+            // Octahedron
+            const octaGeometry = new THREE.OctahedronGeometry(0.4);
+            const octaEdges = new THREE.EdgesGeometry(octaGeometry);
+            const octaMaterial = new THREE.LineBasicMaterial({ color: 0x808080 });
+            const octa = new THREE.LineSegments(octaEdges, octaMaterial);
+            mainScene.add(octa);
+
+            mainCamera.position.z = 5;
+
+            renderers.push({renderer: mainRenderer, camera: mainCamera, canvas: mainCanvas});
+
+            function animateMain() {
+                requestAnimationFrame(animateMain);
+                torus.rotation.x += 0.003;
+                torus.rotation.y += 0.005;
+                sphere.rotation.x += 0.007;
+                sphere.rotation.y += 0.003;
+                octa.rotation.x += 0.01;
+                octa.rotation.y += 0.01;
+                octa.rotation.z += 0.01;
+                mainRenderer.render(mainScene, mainCamera);
+            }
+            animateMain();
+        }
+
+        // Void geometry with enhanced particle system
+        const voidCanvas = document.getElementById('voidGeometry');
+        if (voidCanvas) {
+            const voidScene = new THREE.Scene();
+            const voidCamera = new THREE.PerspectiveCamera(75, voidCanvas.offsetWidth / voidCanvas.offsetHeight, 0.1, 1000);
+            const voidRenderer = new THREE.WebGLRenderer({ 
+                canvas: voidCanvas, 
+                alpha: true, 
+                antialias: false,
+                powerPreference: "low-power"
+            });
+            voidRenderer.setSize(voidCanvas.offsetWidth, voidCanvas.offsetHeight);
+            voidRenderer.setClearColor(0x000000, 1);
+
+            const particles = new THREE.Group();
+            const particleCount = window.innerWidth < 768 ? 50 : 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const size = Math.random() * 0.08 + 0.02;
+                const geo = new THREE.BoxGeometry(size, size, size);
+                const mat = new THREE.MeshBasicMaterial({ 
+                    color: new THREE.Color().setHSL(0, 0, 0.2 + Math.random() * 0.3),
+                    wireframe: true 
+                });
+                const particle = new THREE.Mesh(geo, mat);
+                
+                const radius = 10;
+                particle.position.x = (Math.random() - 0.5) * radius;
+                particle.position.y = (Math.random() - 0.5) * radius;
+                particle.position.z = (Math.random() - 0.5) * radius;
+                
+                particle.userData = {
+                    velocityX: (Math.random() - 0.5) * 0.02,
+                    velocityY: (Math.random() - 0.5) * 0.02,
+                    velocityZ: (Math.random() - 0.5) * 0.02,
+                    rotationSpeed: (Math.random() - 0.5) * 0.02
+                };
+                
+                particles.add(particle);
+            }
+            voidScene.add(particles);
+
+            // Add connecting lines between nearby particles
+            const lineGroup = new THREE.Group();
+            voidScene.add(lineGroup);
+
+            voidCamera.position.z = 8;
+
+            renderers.push({renderer: voidRenderer, camera: voidCamera, canvas: voidCanvas});
+
+            let frameCount = 0;
+            function animateVoid() {
+                requestAnimationFrame(animateVoid);
+                frameCount++;
+                
+                particles.children.forEach(particle => {
+                    particle.position.x += particle.userData.velocityX;
+                    particle.position.y += particle.userData.velocityY;
+                    particle.position.z += particle.userData.velocityZ;
+                    
+                    if (Math.abs(particle.position.x) > 5) particle.userData.velocityX *= -1;
+                    if (Math.abs(particle.position.y) > 5) particle.userData.velocityY *= -1;
+                    if (Math.abs(particle.position.z) > 5) particle.userData.velocityZ *= -1;
+                    
+                    particle.rotation.x += particle.userData.rotationSpeed;
+                    particle.rotation.y += particle.userData.rotationSpeed;
+                    particle.rotation.z += particle.userData.rotationSpeed;
+                });
+
+                // Update connection lines every 10 frames
+                if (frameCount % 10 === 0) {
+                    while(lineGroup.children.length > 0) {
+                        lineGroup.remove(lineGroup.children[0]);
+                    }
+
+                    for (let i = 0; i < particles.children.length; i++) {
+                        for (let j = i + 1; j < particles.children.length; j++) {
+                            const distance = particles.children[i].position.distanceTo(particles.children[j].position);
+                            if (distance < 2) {
+                                const geometry = new THREE.BufferGeometry().setFromPoints([
+                                    particles.children[i].position,
+                                    particles.children[j].position
+                                ]);
+                                const material = new THREE.LineBasicMaterial({ 
+                                    color: 0x303030,
+                                    opacity: 1 - (distance / 2),
+                                    transparent: true
+                                });
+                                const line = new THREE.Line(geometry, material);
+                                lineGroup.add(line);
+                            }
+                        }
+                    }
+                }
+                
+                voidRenderer.render(voidScene, voidCamera);
+            }
+            animateVoid();
+        }
+
+        // Pause animations when tab is not visible
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(profileAnimationId);
+            } else {
+                drawProfilePattern();
+            }
+        });
+
+        // Add easter egg: click header title for glitch effect
+        const glitchTitle = document.querySelector('.glitch-title');
+        if (glitchTitle) {
+            glitchTitle.addEventListener('click', () => {
+                glitchTitle.style.animation = 'none';
+                setTimeout(() => {
+                    glitchTitle.style.animation = 'glitchShift 0.3s ease-in-out, glitchPulse 3s ease-in-out infinite';
+                }, 10);
+            });
+        }
+
+        // Console message for those who look
+        console.log('%c VOID_TERMINAL.v2.47 ', 'background: #1a1a1a; color: #c0c0c0; font-family: monospace; padding: 5px; border: 2px solid #505050;');
+        console.log('%c You found the developer console. Welcome, wanderer. ', 'color: #808080; font-family: monospace;');
+        console.log('%c The void sees you seeing it. ', 'color: #606060; font-family: monospace; font-style: italic;');
+    </script>
+</body>
+</html>
